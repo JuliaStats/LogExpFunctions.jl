@@ -597,7 +597,10 @@ Return `(exp(x) - 1) / x`, computed carefully.
 
 The result is finite wherever the mathematical value is representable in the same type.
 
-For `x = 0` the limit `1` is returned, for `x = Inf`, the limit `Inf` is used.
+For `x = 0` the limit `1` is returned, for `x = Inf` the limit `Inf`, and for `x = -Inf` the limit `0`.
+
+This function is also known as `exprel` (e.g., SciPy's `scipy.special.exprel` and GSL's `gsl_sf_exprel`)
+and as the ``φ₁`` function in the literature on exponential integrators.
 
 ```jldoctest
 julia> expm1div(0)
