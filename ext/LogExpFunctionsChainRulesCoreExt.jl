@@ -140,6 +140,8 @@ function _∂_log1pdiv(x::Real)
         end
         return s
     end
+    x == Inf && return -zero(x)
+    x == -1 && return oftype(x, -Inf)
     return logmxp1(inv(1 + x)) / x / x
 end
 
